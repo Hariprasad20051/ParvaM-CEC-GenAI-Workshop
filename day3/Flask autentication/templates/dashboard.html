@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | ParvaM Auth{% endblock %}
+{% block content %}
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Dashboard</h2>
+    <p class="text-muted">Welcome, {{ user.name }}. Your authentication flow is active.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-12">
+      <div class="p-4 bg-white rounded-4 text-dark shadow-sm">
+        <h5>Account Details</h5>
+        <dl class="row mb-0">
+          <dt class="col-sm-4">Name</dt>
+          <dd class="col-sm-8">{{ user.name }}</dd>
+          <dt class="col-sm-4">Email</dt>
+          <dd class="col-sm-8">{{ user.email }}</dd>
+          <dt class="col-sm-4">Phone</dt>
+          <dd class="col-sm-8">{{ user.phone }}</dd>
+          <dt class="col-sm-4">Member since</dt>
+          <dd class="col-sm-8">{{ user.created_at }}</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="col-12 d-grid gap-2">
+      <a href="{{ url_for('students') }}" class="btn btn-primary btn-lg">
+        <i class="bi bi-people"></i> Manage Students
+      </a>
+    </div>
+    <div class="col-12 d-grid">
+      <a href="{{ url_for('logout') }}" class="btn btn-outline-primary btn-lg">Logout</a>
+    </div>
+  </div>
+{% endblock %}
